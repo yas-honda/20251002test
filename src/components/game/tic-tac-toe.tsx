@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Square } from "./square";
 import { cn } from "@/lib/utils";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, User, Bot } from "lucide-react";
 
 function calculateWinner(squares: Array<"X" | "O" | null>) {
   const lines = [
@@ -31,6 +31,7 @@ export function TicTacToeGame() {
   const [board, setBoard] = useState<( "X" | "O" | null)[]>(Array(9).fill(null));
   const [isXNext, setIsXNext] = useState(true);
   const [winnerInfo, setWinnerInfo] = useState<{ winner: string; line: number[] } | null>(null);
+  const [gameMode, setGameMode] = useState<"player-vs-cpu" | "player-vs-player" | null>(null);
 
   const winner = winnerInfo ? winnerInfo.winner : null;
   const isDraw = !winner && board.every((square) => square !== null);
@@ -49,6 +50,9 @@ export function TicTacToeGame() {
     setBoard(Array(9).fill(null));
     setIsXNext(true);
     setWinnerInfo(null);
+    if(gameMode !== null) {
+      setGameMode(null);
+    }
   };
   
   useEffect(() => {
@@ -56,10 +60,20 @@ export function TicTacToeGame() {
     if (winnerResult) {
       setWinnerInfo(winnerResult);
     } else if (board.every(sq => sq !== null)) {
-      setWinnerInfo(null); // Not a winner, but check for draw
+      setWinnerInfo(null);
     }
   }, [board]);
-
+  
+  useEffect(() => {
+    if (gameMode === "player-vs-cpu" && !isXNext && !winner && !isDraw) {
+      const emptySquares = board.map((sq, i) => sq === null ? i : -1).filter(i => i !== -1);
+      if (emptySquares.length > 0) {
+        const randomIndex = Math.floor(Math.random() * emptySquares.length);
+        const computerMove = emptySquares[randomIndex];
+        setTimeout(() => handleClick(computerMove), 500);
+      }
+    }
+  }, [board, isXNext, gameMode, winner, isDraw]);
 
   let status;
   if (winner) {
@@ -68,6 +82,26 @@ export function TicTacToeGame() {
     status = "It's a Draw!";
   } else {
     status = `Next player: ${isXNext ? "X" : "O"}`;
+  }
+
+  if (!gameMode) {
+    return (
+      <Card className="max-w-md mx-auto mt-10 shadow-2xl bg-card/80 backdrop-blur-sm">
+        <CardHeader className="text-center">
+          <CardTitle className="text-3xl font-headline text-primary">Choose Game Mode</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center space-y-4 p-6">
+          <Button onClick={() => setGameMode("player-vs-player")} size="lg" className="w-full">
+            <User className="mr-2 h-5 w-5" />
+            Player vs Player
+          </Button>
+          <Button onClick={() => setGameMode("player-vs-cpu")} size="lg" className="w-full">
+            <Bot className="mr-2 h-5 w-5" />
+            Player vs CPU
+          </Button>
+        </CardContent>
+      </Card>
+    );
   }
 
   return (
@@ -97,7 +131,7 @@ export function TicTacToeGame() {
         </div>
         <Button onClick={handleReset} variant="default" size="lg">
           <RefreshCw className="mr-2 h-5 w-5" />
-          {winner || isDraw ? "New Game" : "Reset Board"}
+          {winner || isDraw ? "New Game" : "Change Mode"}
         </Button>
       </CardContent>
     </Card>
