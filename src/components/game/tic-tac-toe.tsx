@@ -7,6 +7,12 @@ import { Square } from "./square";
 import { cn } from "@/lib/utils";
 import { RefreshCw, User, Bot } from "lucide-react";
 
+/**
+ * Calculates the winner of the Tic-Tac-Toe game.
+ *
+ * @param {Array<"X" | "O" | null>} squares - The current state of the board.
+ * @returns {{winner: string, line: number[]} | null} An object containing the winner and the winning line, or null if there is no winner.
+ */
 function calculateWinner(squares: Array<"X" | "O" | null>) {
   const lines = [
     [0, 1, 2],
@@ -27,6 +33,12 @@ function calculateWinner(squares: Array<"X" | "O" | null>) {
   return null;
 }
 
+/**
+ * Renders the main Tic-Tac-Toe game component.
+ * This component manages the game state, including the board, the current player, and the game mode.
+ *
+ * @returns {JSX.Element} The rendered Tic-Tac-Toe game.
+ */
 export function TicTacToeGame() {
   const [board, setBoard] = useState<( "X" | "O" | null)[]>(Array(9).fill(null));
   const [isXNext, setIsXNext] = useState(true);
