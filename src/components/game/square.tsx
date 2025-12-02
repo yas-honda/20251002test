@@ -11,6 +11,15 @@ type SquareProps = {
   isWinning: boolean;
 };
 
+/**
+ * Renders a single square in the Tic-Tac-Toe board.
+ *
+ * @param {object} props - The component props.
+ * @param {"X" | "O" | null} props.value - The value of the square ("X", "O", or null).
+ * @param {() => void} props.onSquareClick - The function to call when the square is clicked.
+ * @param {boolean} props.isWinning - Whether this square is part of a winning line.
+ * @returns {JSX.Element} The rendered square component.
+ */
 export function Square({ value, onSquareClick, isWinning }: SquareProps) {
   return (
     <Button
