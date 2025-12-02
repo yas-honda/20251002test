@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Square } from "./square";
@@ -50,7 +50,8 @@ export function TicTacToeGame() {
     setBoard(Array(9).fill(null));
     setIsXNext(true);
     setWinnerInfo(null);
-    if(gameMode !== null) {
+    // Only reset game mode if the game is not over (i.e., "Change Mode" was clicked)
+    if (!winner && !isDraw) {
       setGameMode(null);
     }
   };

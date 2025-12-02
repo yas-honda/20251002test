@@ -2,6 +2,7 @@
 
 import { IconO } from "@/components/icons/icon-o";
 import { IconX } from "@/components/icons/icon-x";
+import React from 'react';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
